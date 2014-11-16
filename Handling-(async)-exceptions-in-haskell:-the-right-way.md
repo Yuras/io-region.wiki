@@ -12,8 +12,8 @@ should already understand *why* exception handling is important.
 
 *Exception safety*
 
-The goal of exception handling is to provide some guarantees in case of
-failure, user of your code can rely on. The code is exception-safe if it
+The goal of exception handling is to provide some guarantees that, in case of
+failure, the user of your code can rely on. The code is exception-safe if it
 provides reasonable guarantees.
 
 What guarantees are reasonable, actually depends on particular case. Informally,
@@ -47,14 +47,14 @@ case separately.
 *General approach*
 
 Most of errors in exception handling come not from failure to handle
-exceptional situation, but from failure to recognize it's possibility. Average
-developer tries to handle exceptions hi is aware of, or even as they occurs in
+exceptional situation, but from failure to recognize it's possibility. The average
+developer tries to handle exceptions he is aware of, or even when they occur in
 production. Obviously it is not possible to provide any guarantees with such
 the approach. Instead we should assume that any component, we are using, can
 fail. Then we ask ourselves, what exception safety guarantees it provides, and
 decide how to handle this case.
 
-It is almost impossible to achieve even basic safely level if you are using at
+It is almost impossible to achieve even basic safety level if you are using at
 least one component with lower level, so all reusable components should provide
 at least basic guarantees.
 
