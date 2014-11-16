@@ -1,5 +1,5 @@
 
-Handling (async) exceptions in haskell: the right way
+# Handling (async) exceptions in haskell: the right way
 
 (I realize that I'm not authoritative enough to claim that it is
 *the right way*. But we don't have any authoritative claim anyway,
@@ -10,7 +10,7 @@ understand basics of exception handling: synchronous exception, asynchronous
 exceptions, interruptible actions, masking asynchronous exceptions. You probably
 should already understand *why* exception handling is important.
 
-*Exception safety*
+## Exception safety
 
 The goal of exception handling is to provide some guarantees that, in case of
 failure, the user of your code can rely on. The code is exception-safe if it
@@ -33,7 +33,7 @@ about *levels* of exception safety. It is common to use four levels [1]:
  - No safety: you should terminate the application ASAP to prevent further
    damage.
 
-*Optimal level of safety*
+## Optimal level of safety
 
 It is not possible to achieve no-throw or even strong exception safety in all
 cases, but basic level is the must-have except probably some special cases.
@@ -44,7 +44,7 @@ much as it is possible with reasonable efforts. Usually a number of trade offs
 are involved, so you should decide what level of safety to provide in each
 case separately.
 
-*General approach*
+## General approach
 
 Most of errors in exception handling come not from failure to handle
 exceptional situation, but from failure to recognize it's possibility. The average
@@ -61,7 +61,7 @@ at least basic guarantees.
 See also [3] for more details on exception safety analysis without async
 exceptions (C++)
 
-*Asynchronous exceptions*
+## Asynchronous exceptions
 
 Async exceptions, unlike synchronous, can be raised at any moment. That makes
 reasoning about them really hard. But for purposes of exception handling it is
@@ -86,7 +86,7 @@ additional complexity is small in most cases because:
  - as the last resort, you can disable async exceptions using
    uninterruptibleMask
 
-*Reality*
+## Reality
 
 OK, in theory async exceptions are not so hard. But people find it hard
 regardless any theoretical arguments. Probably the theory is wrong?
