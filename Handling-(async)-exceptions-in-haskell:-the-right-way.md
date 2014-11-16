@@ -5,7 +5,7 @@ Handling (async) exceptions in haskell: the right way
 *the right way*. But we don't have any authoritative claim anyway,
 so I'm free to make an attempt.)
 
-We'll mostly discuss exception handling in clean actions. You should already
+We'll mostly discuss exception handling in cleanup actions. You should already
 understand basics of exception handling: synchronous exception, asynchronous
 exceptions, interruptible actions, masking asynchronous exceptions.
 
