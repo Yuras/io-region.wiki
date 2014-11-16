@@ -58,6 +58,9 @@ It is almost impossible to achieve even basic safely level if you are using at
 least one component with lower level, so all reusable components should provide
 at least basic guarantees.
 
+See also [3] for more details on exception safety analysis without async
+exceptions (C++)
+
 *Asynchronous exceptions*
 
 Async exceptions, unlike synchronous, can be raised at any moment. That makes
@@ -108,3 +111,5 @@ learn how to use the tool instead of ignoring it.
  [1] http://en.wikipedia.org/wiki/Exception_safety
 
  [2] http://www.boost.org/community/exception_safety.html
+
+ [3] http://erdani.com/publications/cuj-2003-12.pdf
