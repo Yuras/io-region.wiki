@@ -5,4 +5,4 @@
 
 [Exception handling by example](Exception handling by example)
 
-[Handling (async) exceptions in haskell: the right way](Handling (async) exceptions in haskell: the right way)
+[Handling (async) exceptions in haskell: the right way](Handling-(async)-exceptions-in-haskell:-the-right-way)
