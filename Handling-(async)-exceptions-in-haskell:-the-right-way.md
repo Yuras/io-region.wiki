@@ -95,13 +95,13 @@ exception at almost any possible point of failure (see [2], section 7). Do you
 see the point already? He introduced async exception in order to test handling
 of sync exceptions!
 
-Handling exceptions in presence of asynchronous exceptions is hard because they
+Handling exceptions in presence of asynchronous exceptions looks hard because they
 uncover most of errors in exception handling. There is nothing complex in async
-exception per se, but exception handling is complex itself, and async
+exceptions per se, but exception handling is complex itself, and async
 exceptions just force us to fix bugs. And that is excellent, isn't it?
 
-Haskell has embeded tool to test exception handling, we call it "asynchronous
-exceptions". That potentially can make haskell the best language ever. Lets
+Haskell has embedded tool to test exception handling, we call it "asynchronous
+exceptions". That potentially makes haskell the best language ever. Lets
 learn how to use the tool instead of ignoring it. 
 
 
