@@ -107,6 +107,8 @@ Haskell has embedded tool to test exception handling, we call it "asynchronous
 exceptions". That potentially makes haskell the best language ever. Lets
 learn how to use the tool instead of ignoring it. 
 
+[Discussion](http://www.reddit.com/r/haskell/comments/2mfxka/handling_async_exceptions_in_haskell_the_right_way/)
+
 
  [1] http://en.wikipedia.org/wiki/Exception_safety
 
