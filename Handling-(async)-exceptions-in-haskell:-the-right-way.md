@@ -7,7 +7,8 @@ so I'm free to make an attempt.)
 
 We'll mostly discuss exception handling in cleanup actions. You should already
 understand basics of exception handling: synchronous exception, asynchronous
-exceptions, interruptible actions, masking asynchronous exceptions.
+exceptions, interruptible actions, masking asynchronous exceptions. You probably
+should already understand *why* exception handling is important.
 
 *Exception safety*
 
