@@ -269,7 +269,7 @@ content here because the whole operation fails anyway.
 
 So, everything is good? `timeout` uses async exception to interrupt the
 action, but catches it internally, and the program can continue execution. In
-out case, async exception interrupted `threadDelay`, but `bracket` catches the
+our case, async exception interrupted `threadDelay`, but `bracket` catches the
 exception and run cleanup action. Cleanup fails, throwing other exception. Now
 `bracket` has to decide what to do -- rethrow the original exception or let the
 new one to propagate. The standard implementation chooses the later solution,
