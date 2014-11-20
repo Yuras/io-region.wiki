@@ -424,7 +424,7 @@ We failed to kill the thread! It is probably clear now, that there is no way
 for `bracket` to choose what exception to propagate. Either way will break
 one of this two examples. What makes the difference compared to sync
 exceptions? Async exceptions are external, so neither `hClose` no `bracket`
-know their semantics, and have to be exception-nautral to them: always
+know their semantics, and have to be exception-neutral to them: always
 propagate instead of handling or ignoring. But clearly there is no way to
 propagate two exceptions at once.
 
@@ -529,7 +529,7 @@ knows about the issue or nobody cares.
 So the post is not directly related to the recent proposal to introduce
 `uninterruptibleMask` in `bracket`, but the proposal forced me to publish this
 writeup earlier. I didn't have time to ensure it is sound and doesn't contain
-flows. So I assume it does.
+flaws. So I assume it does.
 
 But I hope to convince people that the design space is pretty wide right now,
 there can be much better solutions to exception handling in haskell. The
