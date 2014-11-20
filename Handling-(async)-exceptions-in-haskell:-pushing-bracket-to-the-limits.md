@@ -213,8 +213,8 @@ fails.
 
 Note2: the current implementation in `ghc` is a bit broken -- there are rare
 cases where `hClose` fails to free resource. This issue is well known and easy
-to fix (but nobody cares enough to do that :) ), We'll ignore that unfortunate
-fact.
+to fix (but nobody cares enough even to open a ticket :) ), We'll ignore that
+unfortunate fact.
 
 Lets also print content of `dataWritten` on exit:
 
