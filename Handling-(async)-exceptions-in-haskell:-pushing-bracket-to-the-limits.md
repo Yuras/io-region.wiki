@@ -349,7 +349,7 @@ Try this with and without the `timeout`.
 
 ## example #4: kill them all
 
-The implementation is will problematic. To show that, lets try to kill the
+The implementation is still problematic. To show that, lets try to kill the
 main thread while it is executing the example:
 
 ```
