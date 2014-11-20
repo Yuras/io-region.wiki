@@ -29,7 +29,7 @@ API
 First, imports (I'll usually skip unimportant details, but link to full source
 code at the end of section):
 
-```
+```haskell
 import Data.IORef
 import Control.Exception (SomeException)
 import qualified Control.Exception as E
@@ -39,7 +39,7 @@ import System.IO.Unsafe (unsafePerformIO)
 To account allocated resources, lets use global variable. Right now we care
 only about total number of live handles:
 
-```
+```haskell
 {-# NOINLINE numHandles #-}
 numHandles :: IORef Int
 numHandles = unsafePerformIO $ newIORef 0
@@ -47,7 +47,7 @@ numHandles = unsafePerformIO $ newIORef 0
 
 The `Handle` and basic operation:
 
-```
+```haskell
 data Handle = Handle
 
 openFile :: FilePath -> IO Handle
@@ -69,7 +69,7 @@ We also want to know whether our sample throws an exception and how many
 resources leaked. The following helper executes sample action and outputs any
 exception and content of the resource counter on exit:
 
-```
+```haskell
 test :: IO () -> IO ()
 test action = do
   action `E.catch` \e -> do
@@ -79,7 +79,7 @@ test action = do
 
 That is all for now. Lets test it with the following example:
 
-```
+```haskell
 main :: IO ()
 main = test example
 
@@ -97,7 +97,7 @@ It is obviously not exception-safe, but if you run it, you'll see the next:
 No resource leak, and that it great. But what if something goes wrong before
 we close the handle?
 
-```
+```haskell
 example = do
   h <- openFile "path"
   hPutStr h "Hello"
@@ -120,7 +120,7 @@ The issue in the example #1 is pretty clear -- we should ensure the resource
 is freed even in case of exception. That is exactly the use case `bracket`
 exists for:
 
-```
+```haskell
 bracket :: IO a -> (a -> IO ()) -> (a -> IO b) -> IO b
 bracket allocate release use =
   E.mask $ \restore -> do
@@ -142,7 +142,7 @@ check that. The easiest way is to use `timeout` to raise async exception and
 `threadDelay` to make sure it will be delivered exactly in the point we need
 it. Here is an example:
 
-```
+```haskell
 import System.Timeout (timeout)
 
 example = void $ timeout (1 * 1000 * 1000) $
@@ -165,7 +165,7 @@ internal buffers before closing the file. Lets model that:
 To track, what was actually written to file, we'll flush data to global
 `IORef`.
 
-```
+```haskell
 {-# NOINLINE dataWritten #-}
 dataWritten :: IORef [String]
 dataWritten = unsafePerformIO $ newIORef []
@@ -174,7 +174,7 @@ dataWritten = unsafePerformIO $ newIORef []
 `Handle` will have internal buffer, and `hFlush` will move it's content (if
 any) to the `dataWritten` variable:
 
-```
+```haskell
 data Handle = Handle (IORef (Maybe String))
 
 hFlush :: Handle -> IO ()
@@ -189,7 +189,7 @@ hFlush (Handle ref) = do
 
 Now the `hPutStr`. It will flush the old buffer and replace it with new value:
 
-```
+```haskell
 hPutStr :: Handle -> String -> IO ()
 hPutStr h@(Handle ref) str = do
   hFlush h
@@ -199,7 +199,7 @@ hPutStr h@(Handle ref) str = do
 And finally `hClose`. If flushes the buffer and closes the handle. Our
 implementation roughly models the implementation from `ghc`:
 
-```
+```haskell
 hClose :: Handle -> IO ()
 hClose h = hFlush h
   `E.finally` modifyIORef numHandles pred
@@ -218,7 +218,7 @@ unfortunate fact.
 
 Lets also print content of `dataWritten` on exit:
 
-```
+```haskell
 test action = do
   action `E.catch` \e -> do
     putStrLn $ "exception: " ++ show (e :: SomeException)
@@ -234,7 +234,7 @@ If you run the last example in the new playground, you'll see the output:
 
 Looks good. Now we can check how it works if `hFlush` fails on cleanup:
 
-```
+```haskell
 hClose :: Handle -> IO ()
 hClose h = hFlushFailing h
   `E.finally` modifyIORef numHandles pred
@@ -246,7 +246,7 @@ hFlushFailing _ = error "hFlush failed"
 We replaces `hFlush` with it's failing variant. Note: `hPutStr` uses the
 initial version still. The example is the same:
 
-```
+```haskell
 example = void $ timeout (1 * 1000 * 1000) $
   bracket (openFile "path") hClose $ \h -> do
     hPutStr h "Hello"
@@ -289,7 +289,7 @@ don't care about file's content anymore. We want to prevent resource leak,
 that is all. There is no any reason to propagate exception from cleanup
 action here. So lets fix `bracket`:
 
-```
+```haskell
 bracket :: IO a -> (a -> IO ()) -> (a -> IO b) -> IO b
 bracket allocate release use =
   E.mask $ \restore -> do
@@ -311,7 +311,7 @@ the example, you'll see:
 
 That makes perfect sense, but totally wrong. Lets remove the `timeout`:
 
-```
+```haskell
 example =
   bracket (openFile "path") hClose $ \h -> do
     hPutStr h "Hello"
@@ -329,7 +329,7 @@ The exception is ignored. Note the difference, now the example succeeded, but
 internal buffer was not flushed. We silently lost data. We should ignore
 exception only if the inner action fails:
 
-```
+```haskell
 bracket :: IO a -> (a -> IO b) -> (a -> IO c) -> IO c
 bracket allocate release use =
   E.mask $ \restore -> do
@@ -352,7 +352,7 @@ Try this with and without the `timeout`.
 The implementation is still problematic. To show that, lets try to kill the
 main thread while it is executing the example:
 
-```
+```haskell
 hClose :: Handle -> IO ()
 hClose h = hFlushFailing h
   `E.finally` modifyIORef numHandles pred
@@ -393,7 +393,7 @@ so that it will block waiting for the timeout. Obviously async exception will
 be ignored, just like in previous case with sync exception. But what if we
 change the order? Let timeout fire before killing thread:
 
-```
+```haskell
 hFlushFailing :: Handle -> IO ()
 hFlushFailing _ = do
   threadDelay (2 * 1000 * 1000)
@@ -438,7 +438,7 @@ We just showed that sync exceptions are problematic when come paired. Then we
 should disable them using `uninterruptibleMask`. Lets try the previous
 example:
 
-```
+```haskell
 bracket :: IO a -> (a -> IO b) -> (a -> IO c) -> IO c
 bracket allocate release use =
   E.mask $ \restore -> do
