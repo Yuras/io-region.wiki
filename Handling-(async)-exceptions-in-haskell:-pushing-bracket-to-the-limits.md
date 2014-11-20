@@ -1,6 +1,9 @@
 
 # Handling (async) exceptions in haskell: pushing bracket to the limits
 
+(The wiki is editable for registered github users. Feel free to fix any typos,
+style issue or any other error or issue. English is foreign language for me,
+sorry)
 
 Probably `bracket` is the most widely used approach to resource management in
 haskell. There are other [1], probably more convenient, but `bracket` covers
@@ -103,6 +106,7 @@ example = do
 ```
 
 > exception: something went wrong
+>
 > Number of open handles: 1
 
 So the exception escaped to top level, and the handle leaked, as expected. You
@@ -225,6 +229,7 @@ test action = do
 If you run the last example in the new playground, you'll see the output:
 
 > Number of open handles: 0
+>
 > Data writtern to file: ["World","Hello"]
 
 Looks good. Now we can check how it works if `hFlush` fails on cleanup:
@@ -250,7 +255,9 @@ example = void $ timeout (1 * 1000 * 1000) $
 ```
 
 > exception: hFlush failed
+>
 > Number of open handles: 0
+>
 > Data writtern to file: ["Hello"]
 
 Exception escapes to top level, but the resource was released correctly. Also
@@ -279,7 +286,7 @@ far.](https://github.com/Yuras/io-region/blob/master/misc/imask/example2.hs)
 
 The previous example was interrupted by timeout, so it already failed, and we
 don't care about file's content anymore. We want to prevent resource leak,
-that is all. There is no single reason to propagate exception from cleanup
+that is all. There is no any reason to propagate exception from cleanup
 action here. So lets fix `bracket`:
 
 ```
@@ -297,7 +304,9 @@ We guarded cleanup action with `catch` and ignore any exceptions. If you run
 the example, you'll see:
 
 > Ignoring: hFlush failed
+>
 > Number of open handles: 0
+>
 > Data writtern to file: ["Hello"]
 
 That makes perfect sense, but totally wrong. Lets remove the `timeout`:
@@ -311,7 +320,9 @@ example =
 ```
 
 > Ignoring: hFlush failed
+>
 > Number of open handles: 0
+>
 > Data writtern to file: ["Hello"]
 
 The exception is ignored. Note the difference, now the example succeeded, but
@@ -366,8 +377,11 @@ main = do
 ```
 
 > Ignoring exception: hFlush failed
+>
 > exception: thread killed
+>
 > Number of open handles: 0
+>
 > Data writtern to file: ["Hello"]
 
 The delay is interrupted by `killThread` (it used async exception for that).
@@ -401,7 +415,9 @@ main = do
 ```
 
 > Ignoring exception: thread killed
+>
 > Number of open handles: 0
+>
 > Data writtern to file: ["Hello"]
 
 We failed to kill the thread! It is probably clear now, that there is no way
@@ -444,13 +460,19 @@ hFlushFailing _ = do
 ```
 
 > $ time ./example5
+>
 > Ignoring exception: hFlush failed
+>
 > exception: thread killed
+>
 > Number of open handles: 0
+>
 > Data writtern to file: ["Hello"]
 > 
 > real	0m21.017s
+>
 > user	0m0.000s
+>
 > sys	0m0.004s
 
 OK, nobody will say that we failed to kill the thread, because we finally
