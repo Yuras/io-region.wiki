@@ -498,6 +498,12 @@ here, we are not interested in side effect on the action. We just want to kill
 it. We are blocked on the action, that we don't need at all. We only want to
 ensure no resources leak.
 
+(From theoretical point of view we *should not* flush buffers here because in
+case of failure we should minimize side effects of our action. Here flushing
+buffers is unnecessary side effect. Ideally we should undo all writes to the
+file to achieve strong exception safety, but unfortunately it is not possible
+here, so we minimize side effects and guarantee basic exception safety. [5])
+
 `hClose` provides a way to stop it from doing unnecessary work: it is
 interruptible, but guarantees resource cleanup even in case of exception. But
 to interrupt action we need async exception, which is harmful because of
