@@ -10,7 +10,7 @@ haskell. There are other [1], probably more convenient, but `bracket` covers
 most of use cases. However it is common to claim, that haskell is broken with
 respect to exceptions. Here we'll try to play with `bracket` and it's
 implementation in order to find out, what exactly is wrong with exceptions in
-haskell and how it to fix them. I'll assume you know how `bracket` is
+haskell and how to fix them. I'll assume you know how `bracket` is
 implemented and why (see [2] for details) and understand basic principles of
 exception handling.
 
