@@ -37,7 +37,7 @@ import System.IO.Unsafe (unsafePerformIO)
 ```
 
 To account allocated resources, lets use global variable. Right now we care
-only about total number of leave handles:
+only about total number of live handles:
 
 ```
 {-# NOINLINE numHandles #-}
