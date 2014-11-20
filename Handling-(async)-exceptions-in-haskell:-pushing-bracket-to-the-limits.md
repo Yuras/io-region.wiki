@@ -434,7 +434,7 @@ code](https://github.com/Yuras/io-region/blob/master/misc/imask/example4.hs)
 
 ## example #5: uninterruptibleMask
 
-We just showed that sync exceptions are problematic when come paired. Then we
+We just showed that async exceptions are problematic when come paired. Then we
 should disable them using `uninterruptibleMask`. Lets try the previous
 example:
 
