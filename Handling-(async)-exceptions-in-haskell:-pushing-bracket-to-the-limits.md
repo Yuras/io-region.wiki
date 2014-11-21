@@ -543,8 +543,8 @@ Thanks to Eyal Lotem for very useful discussion.
 
 ## withFile (later addition)
 
-I forgot to describe one important idea, but it doesn't fit to the existing post
-anymore. So I'll just append it here.
+I forgot to describe one important idea, but it doesn't fit to the post naturally
+anymore. So I'll just append it to the end.
 
 The semantics of the example6 will not change if you move `hFlush` from `hClose`
 to the end of bracket's 3d argument and use ordinary `uninterruptibleMask` in
