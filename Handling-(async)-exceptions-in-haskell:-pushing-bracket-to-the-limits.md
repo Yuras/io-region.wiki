@@ -540,6 +540,28 @@ the door.
 
 Thanks to Eyal Lotem for very useful discussion.
 
+
+## withFile (later addition)
+
+I forgot to describe one important idea, but it doesn't fit to the existing plan.
+The semantics of the example6 will not change if you move `hFlush` from `hClose`
+to the end of bracket's 3d argument and use ordinary `uninterruptibleMask` in
+cleanup. So `withFile` will look like the next:
+
+``` haskell
+withFile :: FilePath -> (Handle -> IO a) -> IO a
+withFile path action =
+  bracket (openFile path)
+          (uninterruptibleMask . hClose)
+          (\h -> do
+             r <- action h
+             hFlush h
+             return r)
+```
+
+That approach doesn't require any change in compiler, but is harder to adopt
+widely because it will break a lot of code.
+
 [1] https://github.com/Yuras/io-region/wiki/Overview-of-resource-management-in-Haskell
 
 [2] http://www.well-typed.com/blog/97/
