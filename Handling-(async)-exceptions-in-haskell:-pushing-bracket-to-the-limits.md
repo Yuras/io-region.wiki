@@ -6,7 +6,7 @@ style issue or any other error or issue. English is foreign language for me,
 sorry)
 
 Probably `bracket` is the most widely used approach to resource management in
-haskell. There are [other][1], probably more convenient, but `bracket` covers
+haskell. There are other [1], probably more convenient, but `bracket` covers
 most of use cases. However it is common to claim, that haskell is broken with
 respect to exceptions. Here we'll try to play with `bracket` and it's
 implementation in order to find out, what exactly is wrong with exceptions in
