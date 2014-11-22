@@ -376,4 +376,4 @@ avoid a lot of mistakes if you follow the basic principles:
 * Reason locally
 
 
-Thanks to all authors of `snap-server` for 
+Thanks to all authors of `snap-server` for excellent library, I really appreciate your work.
