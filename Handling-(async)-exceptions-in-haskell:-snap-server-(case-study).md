@@ -263,7 +263,7 @@ masked on caller site). The result is the same -- orphan thread.
 Lets identify all points where something can go wrong. First of all, the
 resource here is a thread, so we should make sure it doesn't become orphan on
 failure. Everything above `forkIOLabeledWithUnmaskBs` is irrelevant, because
-the thread is not yet created here. The only point if failure is `takeMVar`.
+the thread is not yet created here. The only point if failure is `putMVar`.
 To be carefull we should protect `forkIOLabeledWithUnmaskBs` against failure in
 `takeMVar`, but it is not necessary.
 
