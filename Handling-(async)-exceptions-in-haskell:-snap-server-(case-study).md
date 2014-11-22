@@ -216,9 +216,9 @@ the contract protects us from caller site too, allowing local reasoning.
 Lets inspect `maybeSpawnLogger`. It is a simple wrapper over other function:
 
 ```haskell
-    maybeSpawnLogger f (ConfigFileLog fp) =
-        liftM Just $ newLoggerWithCustomErrorFunction f fp
-    maybeSpawnLogger _ _                  = return Nothing
+maybeSpawnLogger f (ConfigFileLog fp) =
+    liftM Just $ newLoggerWithCustomErrorFunction f fp
+maybeSpawnLogger _ _                  = return Nothing
 ```
 
 ```haskell
