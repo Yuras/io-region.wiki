@@ -347,8 +347,8 @@ loops will not be killed.
 
 Note: It is possible that `newLoop` and `killLoop` never throw (not in our
 case though), but the principle of local reasoning forces us to handle
-exceptions here or at least write a comment. We probably should fold the loops
-with `finally`. Something like `ResourceT` can simplify this case too.
+exceptions here or at least write a comment. We probably should fold the `killLoop`s
+with `finally`. Something like `ResourceT` can simplify this case a lot.
 
 
 ## Final notes
