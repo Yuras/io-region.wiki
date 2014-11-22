@@ -1,8 +1,6 @@
 
 # Handling (async) exceptions in haskell: snap-server (case study)
 
-*Work in progress*
-
 (The wiki is editable for registered github users. Feel free to fix any typos,
 style issue or any other error or issue. English is foreign language for me,
 sorry)
