@@ -265,13 +265,13 @@ resource here is a thread, so we should make sure it doesn't become orphan on
 failure. Everything above `forkIOLabeledWithUnmaskBs` is irrelevant, because
 the thread is not yet created here. The only point if failure is `putMVar`.
 To be carefull we should protect `forkIOLabeledWithUnmaskBs` against failure in
-`takeMVar`, but it is not necessary.
+`putMVar`, but it is not necessary.
 
 From documentation it is clear, that it will not throw async exception unless
 the `MVar` is full. Here it is empty for sure. (Note: it is documented not in
 `Control.Concurrent.MVar`, but in `Control.Exception`.)
 
-Unfortunately the documentation for `takeMVar` doesn't say anything about sync
+Unfortunately the documentation for `putMVar` doesn't say anything about sync
 exceptions. (And it can throw at least `BlockedIndefinitelyOnMVar`, but not in
 our case.) But it is very common to rely on it not to throw sync exception, so
 nobody will break that assumption ever. We can think about it as a
