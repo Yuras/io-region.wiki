@@ -19,7 +19,7 @@ criticism here is friendly in it's nature.)
 
 The post is organized into a series of examples of real code. I'll use
 [this](https://github.com/snapframework/snap-server/tree/a539ac3dc7eafdff5e61b29591bc81fd9976b529)
-specific source code tree.
+specific source code tree. We'll mostly discuss simple, obvious cases.
 
 
 ## example #1
@@ -43,7 +43,7 @@ cleanup actions effectively are library functions (from `unix` package).
 
 ### Contract
 
-So the function on itself is perfect. But it relies on library function to be
+So the function on itself is perfect. But it relies on library functions to be
 correct. Lets formulate explicitly the contract we are expecting:
 
 * `openFd` should not leak file descriptor if it fails.
@@ -211,9 +211,6 @@ We'll discuss `maybeSpawnLogger` and `stopLogger` later, and you'll see that
 the contract protects us from caller site too, allowing local reasoning.
 
 
-It subsequent sections we'll see how to apply the described principles.
-
-
 ## example #3
 
 Lets inspect `maybeSpawnLogger`. It is a simple wrapper over other function:
@@ -316,7 +313,7 @@ it can throw async exception even when wrapped into `uninterruptibleMask`
 documentation carefully before using it.
 
 In this particualar case it is enough to wrap `killThread` into
-`uninterruptibleMask`. Other options is to provide eventual guarantees, e.g.
+`uninterruptibleMask`. Other option is to provide eventual guarantees, e.g.
 spawn other thread to do `killThread` asynchronously:
 
 ```haskell
@@ -325,8 +322,7 @@ stopLogger lg = withMVar (_loggingThread lg) $ \threadId ->
 ```
 
 Here the `ThreadId` of the helper thread is unknown to anybody else, so we can
-be sure nobody will send async exception to it. (I'm actually not 100% sure
-here.)
+be sure nobody will send async exception to it.
 
 
 ## example #5
