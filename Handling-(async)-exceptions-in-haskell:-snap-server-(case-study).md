@@ -7,8 +7,8 @@ sorry)
 
 Exception handling is hard, and asynchronous exceptions make it even harder.
 But there are common patterns, that simplifies exception handling and make our
-life much easer. Here we will explore widely used open source library,
-snap-server, and identify common issues, difficulties and mistakes. Also we'll
+life much easier. Here we will explore a widely used open source library,
+`snap-server`, and identify common issues, difficulties and mistakes. Also we'll
 see how to avoid most of the mistakes and describe useful patterns. Thanks to
 Gregory Collins for letting me use snap-server here.
 
@@ -310,7 +310,7 @@ it can throw async exception even when wrapped into `uninterruptibleMask`
 (!!!). Also it is interruptible even when doesn't block. You should read it's
 documentation carefully before using it.
 
-In this particualar case it is enough to wrap `killThread` into
+In this particular case it is enough to wrap `killThread` into
 `uninterruptibleMask`. Other option is to provide eventual guarantees, e.g.
 spawn other thread to do `killThread` asynchronously:
 
