@@ -6,13 +6,13 @@ style issue or any other error or issue. English is foreign language for me,
 sorry)
 
 Probably `bracket` is the most widely used approach to resource management in
-haskell. There are other [1], probably more convenient, but `bracket` covers
-most of use cases. However it is common to claim, that haskell is broken with
-respect to exceptions. Here we'll try to play with `bracket` and it's
-implementation in order to find out, what exactly is wrong with exceptions in
-haskell and how to fix them. I'll assume you know how `bracket` is
-implemented and why (see [2] for details) and understand basic principles of
-exception handling.
+haskell. There are other [\[1\]](https://github.com/Yuras/io-region/wiki/Overview-of-resource-management-in-Haskell),
+probably more convenient, but `bracket` covers most of use cases. However it is
+common to claim, that haskell is broken with respect to exceptions. Here we'll
+try to play with `bracket` and it's implementation in order to find out, what
+exactly is wrong with exceptions in haskell and how to fix them. I'll assume you
+know how `bracket` is implemented and why (see [\[2\]](http://www.well-typed.com/blog/97/)
+for details) and understand basic principles of exception handling.
 
 
 The post is organized into a series of examples, each subsequent extends the
@@ -520,11 +520,12 @@ there is no double-throw issue. (The implementation is not thread safe and
 pretty limited, so you'll probably break it easely.)
 
 
-## Notes: `uninterruptibleMask` in `bracket` proposal [4] [5]
+## Notes: `uninterruptibleMask` in `bracket` proposal [\[4\]](https://github.com/Yuras/io-region/wiki/Overview-of-resource-management-in-Haskell) [\[5\]](https://github.com/Yuras/io-region/wiki/Handling-%28async%29-exceptions-in-haskell:-the-right-way)
 
 The idea of the post is 2 or 3 month old. I came to the double throw issue
-half a year ago [3]. Unfortunately nobody answered my questions, either nobody
-knows about the issue or nobody cares.
+half a year ago [\[3\]](http://haskell.1045720.n5.nabble.com/Control-Exception-bracket-is-broken-td5752251.html).
+Unfortunately nobody answered my questions, either nobody knows about the issue
+or nobody cares.
 
 So the post is not directly related to the recent proposal to introduce
 `uninterruptibleMask` in `bracket`, but the proposal forced me to publish this
