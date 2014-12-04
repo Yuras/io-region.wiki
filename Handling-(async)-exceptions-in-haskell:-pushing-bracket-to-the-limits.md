@@ -479,8 +479,8 @@ OK, nobody will say that we failed to kill the thread, because we finally
 killed it. After 20 seconds of waiting....
 
 Flushing buffers usually is fast. Until you are working with network
-filesystem, or ftp server via FUSE, or TCP socket, or.... But if you are using
-only local filesystem, then you are probably OK :)
+filesystem, or ftp server via FUSE, or TCP socket, or.... But if you are only
+using the local filesystem, then you are probably OK :)
 
 [Source
 code](https://github.com/Yuras/io-region/blob/master/misc/imask/example6.hs)
