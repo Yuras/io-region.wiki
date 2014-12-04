@@ -137,7 +137,7 @@ example =
 
 (Here the implementation of `bracket` follows the standard implementation.)
 Try it and check that the resource doesn't leak. It looks good enough. It even
-handles asynchronous exceptions (You if are not sure, please read [2]). Lets
+handles asynchronous exceptions (You if are not sure, please read [\[2\]](http://www.well-typed.com/blog/97/)). Lets
 check that. The easiest way is to use `timeout` to raise async exception and
 `threadDelay` to make sure it will be delivered exactly in the point we need
 it. Here is an example:
