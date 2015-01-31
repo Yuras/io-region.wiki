@@ -1,6 +1,8 @@
 
 # Handling (async) exceptions in haskell: the right way
 
+(See [new home](http://blog.haskell-exists.com/yuras/posts/handling-async-exceptions-in-haskell-the-right-way.html) for this post)
+
 (I realize that I'm not authoritative enough to claim that it is
 *the right way*. But we don't have any authoritative claim anyway,
 so I'm free to make an attempt.)
