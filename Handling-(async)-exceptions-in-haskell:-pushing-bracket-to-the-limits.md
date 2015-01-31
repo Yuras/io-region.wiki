@@ -1,6 +1,8 @@
 
 # Handling (async) exceptions in haskell: pushing bracket to the limits
 
+(See [new home](http://blog.haskell-exists.com/yuras/posts/handling-async-exceptions-in-haskell-pushing-bracket-to-the-limits.html) for this post)
+
 (The wiki is editable for registered github users. Feel free to fix any typos,
 style issue or any other error or issue. English is foreign language for me,
 sorry)
