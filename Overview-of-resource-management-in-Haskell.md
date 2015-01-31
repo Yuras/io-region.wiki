@@ -1,6 +1,8 @@
 
 # Overview of resource management in Haskell
 
+(See [new home](http://blog.haskell-exists.com/yuras/posts/overview-of-resource-management-in-haskell.html) for this post)
+
 Writing exception safe code is hard in any language. But in Haskell it is especially hard because of asynchronous exceptions.
 
 ## Problem: How to ensure all resources will be freed?
