@@ -8,7 +8,7 @@ style issue or any other error or issue. English is foreign language for me,
 sorry)
 
 Probably `bracket` is the most widely used approach to resource management in
-haskell. There are other [\[1\]](https://github.com/Yuras/io-region/wiki/Overview-of-resource-management-in-Haskell),
+haskell. There are other [\[1\]](http://blog.haskell-exists.com/yuras/posts/overview-of-resource-management-in-haskell.html),
 probably more convenient, but `bracket` covers most of use cases. However it is
 common to claim, that haskell is broken with respect to exceptions. Here we'll
 try to play with `bracket` and it's implementation in order to find out, what
@@ -522,7 +522,7 @@ there is no double-throw issue. (The implementation is not thread safe and
 pretty limited, so you'll probably break it easely.)
 
 
-## Notes: `uninterruptibleMask` in `bracket` proposal [\[4\]](https://github.com/Yuras/io-region/wiki/Overview-of-resource-management-in-Haskell) [\[5\]](https://github.com/Yuras/io-region/wiki/Handling-%28async%29-exceptions-in-haskell:-the-right-way)
+## Notes: `uninterruptibleMask` in `bracket` proposal [\[4\]](http://blog.haskell-exists.com/yuras/posts/overview-of-resource-management-in-haskell.html) [\[5\]](http://blog.haskell-exists.com/yuras/posts/handling-async-exceptions-in-haskell-the-right-way.html)
 
 The idea of the post is 2 or 3 month old. I came to the double throw issue
 half a year ago [\[3\]](http://haskell.1045720.n5.nabble.com/Control-Exception-bracket-is-broken-td5752251.html).
@@ -567,7 +567,7 @@ withFile path action =
 That approach doesn't require any change in compiler, but is harder to adopt
 widely because it will break a lot of code.
 
-[1] https://github.com/Yuras/io-region/wiki/Overview-of-resource-management-in-Haskell
+[1] http://blog.haskell-exists.com/yuras/posts/overview-of-resource-management-in-haskell.html
 
 [2] http://www.well-typed.com/blog/97/
 
@@ -575,4 +575,4 @@ widely because it will break a lot of code.
 
 [4] https://www.haskell.org/pipermail/libraries/2014-November/024231.html
 
-[5] https://github.com/Yuras/io-region/wiki/Handling-%28async%29-exceptions-in-haskell:-the-right-way
+[5] http://blog.haskell-exists.com/yuras/posts/handling-async-exceptions-in-haskell-the-right-way.html
