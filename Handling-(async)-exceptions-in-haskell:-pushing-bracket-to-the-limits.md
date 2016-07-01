@@ -8,10 +8,10 @@ style issue or any other error or issue. English is foreign language for me,
 sorry)
 
 Probably `bracket` is the most widely used approach to resource management in
-haskell. There are other [\[1\]](http://blog.haskell-exists.com/yuras/posts/overview-of-resource-management-in-haskell.html),
+haskell. There are others [\[1\]](http://blog.haskell-exists.com/yuras/posts/overview-of-resource-management-in-haskell.html),
 probably more convenient, but `bracket` covers most of use cases. However it is
-common to claim, that haskell is broken with respect to exceptions. Here we'll
-try to play with `bracket` and it's implementation in order to find out, what
+common to claim that haskell is broken with respect to exceptions. Here we'll
+try to play with `bracket` and its implementation in order to find out what
 exactly is wrong with exceptions in haskell and how to fix them. I'll assume you
 know how `bracket` is implemented and why (see [\[2\]](http://www.well-typed.com/blog/97/)
 for details) and understand basic principles of exception handling.
@@ -23,7 +23,7 @@ previous one.
 
 ## example #1: Playground
 
-To study internal implementation of `bracket` we'll need a convenient way to
+To study the internal implementation of `bracket` we'll need a convenient way to
 test it. For example, we'll need to run sample code and check whether any
 resource leaked. Lets use file I/O as a model and create custom `Handle`-like
 API
@@ -38,8 +38,8 @@ import qualified Control.Exception as E
 import System.IO.Unsafe (unsafePerformIO)
 ```
 
-To account allocated resources, lets use global variable. Right now we care
-only about total number of live handles:
+To account for allocated resources, lets use global variable. Right now we care
+only about the total number of live handles:
 
 ```haskell
 {-# NOINLINE numHandles #-}
@@ -47,7 +47,7 @@ numHandles :: IORef Int
 numHandles = unsafePerformIO $ newIORef 0
 ```
 
-The `Handle` and basic operation:
+The `Handle` and basic operations:
 
 ```haskell
 data Handle = Handle
@@ -96,7 +96,7 @@ It is obviously not exception-safe, but if you run it, you'll see the next:
 
 > Number of open handles: 0
 
-No resource leak, and that it great. But what if something goes wrong before
+No resource leak, and that is great. But what if something goes wrong before
 we close the handle?
 
 ```haskell
@@ -111,7 +111,7 @@ example = do
 >
 > Number of open handles: 1
 
-So the exception escaped to top level, and the handle leaked, as expected. You
+So the exception escaped to the top level and the handle leaked as expected. You
 can find full source code
 [here](https://github.com/Yuras/io-region/blob/master/misc/imask/example1.hs)
 
